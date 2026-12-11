@@ -295,7 +295,7 @@ const PROFILE = {
     ["AIR 2", "mBAJA Phase 1 nationally, PSI Racing"]
   ],
   spec: [
-    ["Now", "M.S. Electrical & Computer Engineering, UC San Diego (expected June 2028)"],
+    ["Now", "M.S. Electrical & Computer Engineering, UC San Diego (expected December 2027)"],
     ["Track", "Computer Engineering"],
     ["Languages", "C/C++, Python, Verilog/VHDL, SQL, MATLAB, Java, MicroPython, TypeScript"],
     ["Interests", "Computer architecture, VLSI, parallel computing, embedded systems, ML acceleration"]
@@ -305,7 +305,7 @@ const PROFILE = {
 const EMAILS = [].concat(PROFILE.emails || PROFILE.email || []);
 
 const EDUCATION = [
-  { school: "University of California, San Diego", place: "La Jolla, California, US", degree: "Master of Science, Electrical and Computer Engineering", track: "Track: Computer Engineering", date: "Expected June 2028", gpa: null,
+  { school: "University of California, San Diego", place: "La Jolla, California, US", degree: "Master of Science, Electrical and Computer Engineering", track: "Track: Computer Engineering", date: "Expected Dec 2027", gpa: null,
     courses: ["VLSI Digital System Algorithms and Architectures", "Principles of Computer Architecture", "Optimization and Acceleration of Deep Learning on Various Hardware Platforms", "Low Power VLSI Implementation for Machine Learning"] },
   { school: "National Institute of Technology, Tiruchirappalli", place: "Trichy, India", degree: "Bachelor of Technology, Electrical and Electronics Engineering", track: null, date: "July 2025", gpa: "GPA 9.13 / 10",
     courses: ["Data Structures and Algorithms", "Machine Learning and Deep Learning", "Big Data Analytics", "Web Technology", "Ethical Hacking", "Networks and Linear Systems", "Power System Analysis", "Control Systems", "Digital Signal Processing", "Power Electronics", "Linear Integrated Circuits", "Digital System Design and HDLs", "VLSI Design", "Linear Algebra and Calculus", "Complex Analysis and Differential Equations", "Fourier Transforms and Numerical Techniques"] }
@@ -389,11 +389,13 @@ const CERTS = [
   { name: "Introduction to Embedded Machine Learning", by: "Edge Impulse · Coursera · 2026", links: [["Certificate", null]] }
 ];
 
-/* Resume versions. To add a role-specific version, drop a PDF in resumes/ and add a line here. */
-const RESUMES = [
-  { id: "master", label: "Master resume", file: "resumes/Kshitij_Kanade_Master.pdf" },
-  { id: "gpu", label: "1 Page / GPU", file: "resumes/Kshitij_Kanade_GPU.pdf" }
-];
+/* Resume versions mirror the resumes/ folder. sync-resumes.ps1 writes resumes/index.json
+   (every PDF, with subfolder paths like "1_Page/Kshitij_Kanade_GPU.pdf"); the page reads it
+   at load. FALLBACK is used only if that file can't be fetched (e.g. opening index.html locally). */
+const RESUME_FALLBACK = ["Kshitij_Kanade_Master.pdf"];
+const resumeUrl = p => "resumes/" + p.split("/").map(encodeURIComponent).join("/");
+const toResumes = list => list.map(p => ({ id: p, label: p, file: resumeUrl(p) }));
+let RESUMES = toResumes(RESUME_FALLBACK);
 
 /* ============================================================ */
 const $ = (s, r = document) => r.querySelector(s);
@@ -535,10 +537,20 @@ show();
 
 /* resume version switcher */
 const rv = $("#rv");
-if (rv) rv.addEventListener("change", () => {
-  const r = RESUMES.find(x => x.id === rv.value) || RESUMES[0];
-  $("#rFrame").src = r.file; $("#rOpen").href = r.file;
-});
+function pickResume(r) { if (r) { $("#rFrame").src = r.file; $("#rOpen").href = r.file; } }
+if (rv) rv.addEventListener("change", () => pickResume(RESUMES.find(x => x.id === rv.value) || RESUMES[0]));
+fetch("resumes/index.json", { cache: "no-store" })
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(m => {
+    const files = (m && m.files || []).filter(f => /\.pdf$/i.test(f));
+    if (!files.length || !rv) return;
+    RESUMES = toResumes(files);
+    const keep = rv.value;
+    rv.innerHTML = RESUMES.map(r => `<option value="${esc(r.id)}">${esc(r.label)}</option>`).join("");
+    const cur = RESUMES.find(r => r.id === keep) || RESUMES[0];
+    rv.value = cur.id; pickResume(cur);
+  })
+  .catch(() => {});
 
 /* copy buttons */
 async function copyText(t, btn) {
