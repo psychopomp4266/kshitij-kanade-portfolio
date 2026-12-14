@@ -140,6 +140,8 @@ main { min-width: 0; }
 .entry ul.pts li { position: relative; padding-left: 20px; max-width: 76ch; font-size: 15px; }
 .entry ul.pts li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 1px; background: var(--accent); }
 .entry .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.group-title { font: 500 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 36px 0 4px; }
+.group-title:first-of-type { margin-top: 8px; }
 .entry .gpa { font: 700 15px var(--f-display); color: var(--accent); }
 .steps { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
 .steps div { font: 400 13px/1.5 var(--f-mono); color: var(--muted); }
@@ -282,8 +284,8 @@ const PHOTO = "assets/Kshitij_Pic.jpg" ; // later: set to "assets/photo.jpg" or 
 
 const PROFILE = {
   name: "Kshitij Kanade",
-  tagline: "Computer engineering student building across hardware and software, from embedded and real-time systems to parallel computing and machine learning.",
-  summary: "Electrical & Computer Engineering graduate student at UC San Diego with a technical background spanning industry, research, personal projects and technical leadership. Experience ranges from embedded systems, cybersecurity and robotics to computational engineering, machine learning and system automation, with a foundation in C/C++, Python and Verilog/VHDL. Looking to build on this breadth while developing deep specialization in a high-impact technical domain.",
+  tagline: "Computer engineering graduate student working across hardware and software: RTL and FPGA design, ML and GPU acceleration, embedded systems, research and automation.",
+  summary: "Electrical & Computer Engineering graduate student at UC San Diego (Computer Engineering track, graduating Dec 2027) with experience across hardware, software, research and technical leadership. Work spans RTL design with FPGA and ASIC implementation, machine-learning model development and GPU performance analysis, cybersecurity platform engineering, computational electromagnetics, robotics, embedded systems and automation, built on C/C++, Python and Verilog/SystemVerilog. Has led engineering and student teams, managed organizational budgets and mentored peers; seeking Summer 2027 internship opportunities.",
   location: "San Diego, CA 92092, USA",
   emails: ["kjk.nitt@gmail.com", "kkanade@ucsd.edu"],
   linkedin: "https://www.linkedin.com/in/kshitij-kanade",
@@ -297,8 +299,9 @@ const PROFILE = {
   spec: [
     ["Now", "M.S. Electrical & Computer Engineering, UC San Diego (expected December 2027)"],
     ["Track", "Computer Engineering"],
-    ["Languages", "C/C++, Python, Verilog/VHDL, SQL, MATLAB, Java, MicroPython, TypeScript"],
-    ["Interests", "Computer architecture, VLSI, parallel computing, embedded systems, ML acceleration"]
+    ["Achievements", "GATE 2024 AIR 951 (Data Science & AI); top 1% of ~1,050,000 in JEE Main 2021; ranked 6th of 121 in EEE, NIT Trichy (2023)"],
+    ["Languages", "C/C++, Python, Verilog/SystemVerilog, VHDL, SQL, MATLAB, Java, MicroPython, TypeScript"],
+    ["Interests", "Digital design and verification, ML accelerators, computer architecture, VLSI, FPGA, GPU performance"]
   ]
 };
 
@@ -307,83 +310,101 @@ const EMAILS = [].concat(PROFILE.emails || PROFILE.email || []);
 const EDUCATION = [
   { school: "University of California, San Diego", place: "La Jolla, California, US", degree: "Master of Science, Electrical and Computer Engineering", track: "Track: Computer Engineering", date: "Expected Dec 2027", gpa: null,
     courses: ["VLSI Digital System Algorithms and Architectures", "Principles of Computer Architecture", "Optimization and Acceleration of Deep Learning on Various Hardware Platforms", "Low Power VLSI Implementation for Machine Learning"] },
-  { school: "National Institute of Technology, Tiruchirappalli", place: "Trichy, India", degree: "Bachelor of Technology, Electrical and Electronics Engineering", track: null, date: "July 2025", gpa: "GPA 9.13 / 10",
+  { school: "National Institute of Technology, Tiruchirappalli", place: "Trichy, India", degree: "Bachelor of Technology, Electrical and Electronics Engineering", track: null, date: "Jul 2025", gpa: "GPA 9.13 / 10",
     courses: ["Data Structures and Algorithms", "Machine Learning and Deep Learning", "Big Data Analytics", "Web Technology", "Ethical Hacking", "Networks and Linear Systems", "Power System Analysis", "Control Systems", "Digital Signal Processing", "Power Electronics", "Linear Integrated Circuits", "Digital System Design and HDLs", "VLSI Design", "Linear Algebra and Calculus", "Complex Analysis and Differential Equations", "Fourier Transforms and Numerical Techniques"] }
 ];
 
 const EXPERIENCE = [
-  { role: "Project Technical Assistant", org: "Modelling and Control of Velocity Skin Effect and Plasmas Observed in EM Railguns, IIT Bombay", place: "Mumbai, India", date: "Feb 2026 – May 2026", sup: "Dr. Himanshu J. Bahirat, Electrical Dept., IIT Bombay",
+  { role: "Project Technical Assistant", org: "Modelling and Control of Velocity Skin Effect and Plasmas Observed in EM Railguns", place: "Mumbai, India", date: "Feb 2026 – May 2026", sup: "Dr. Himanshu J. Bahirat, Electrical Dept., IIT Bombay",
     cert: "https://drive.google.com/file/d/1_Nww2XmRsFfWnbqStIVfqsAa1hgQHh5p/view?usp=sharing",
-    pts: ["Built 3+ modular FEM solvers in Python (Poisson, 1D transmission line, sparse-matrix FEM), enabling rapid experimentation with EM diffusion and current distribution.",
-          "Evaluated 15+ COMSOL solver configurations (segregated, fully coupled, direct, iterative) and 10+ meshing strategies, improving stability in EC–MF coupled simulations by ~40% through refined continuity and identity-pair handling.",
-          "Diagnosed 20+ convergence failures (mesh-induced instability, tolerance mismatch, ill-conditioning, NaN/Inf states) and implemented corrective workflows that reduced solver divergence across complex rail geometries.",
-          "Conducted 30+ electromagnetic field analyses (current density, magnetic flux, skin-effect penetration), generating validated insights for next-generation localized railgun FEM solvers.",
-          "Benchmarked 6 sparse solvers (LU, GMRES, CG, BiCGStab, PARDISO variants), reducing memory overflow cases by ~25% through optimized matrix assembly and mesh partitioning.",
-          "Improved mesh quality near curved conductor regions by ~35%, eliminating inverted elements and enhancing field accuracy in high-gradient zones."],
+    pts: ["Built 3+ modular FEM solvers in Python (Poisson, 1D transmission line, sparse‑matrix FEM), enabling rapid experimentation with EM diffusion and current distribution.", "Evaluated 15+ COMSOL solver configurations (segregated, fully coupled, direct, iterative) and 10+ meshing strategies for coupled electric-current/magnetic-field (EC–MF) simulations; fixed the continuity and identity pairs between partitioned geometry objects that had left many configurations failing to converge or oscillating, improving solver stability by ~40%.", "Diagnosed 20+ convergence failures (mesh‑induced instability, tolerance mismatch, ill‑conditioning, NaN/Inf states) and implemented corrective workflows that reduced solver divergence across complex rail geometries.", "Conducted 30+ electromagnetic field analyses (current density, magnetic flux, skin‑effect penetration), generating validated insights for next‑generation localized railgun FEM solvers.", "Benchmarked 6 sparse solvers (LU, GMRES, CG, BiCGStab, PARDISO variants) and replaced a uniformly super-fine mesh with one coarsened wherever fine resolution was not needed, reducing memory-overflow cases by ~25% while improving results.", "Custom-defined the mesh near curved conductor regions, improving mesh quality by ~35%, eliminating inverted elements and increasing field accuracy in high-gradient zones."],
     tags: ["Python", "COMSOL", "FEM", "PARDISO", "GMRES"] },
-  { role: "Senior Research Intern", org: "Vajra Cybersecurity Lab, A91 Eco Hub, TCAAI, IIT Bombay", place: "Mumbai, India", date: "Dec 2024 – June 2025", sup: "Dr. Manjesh Kumar Hanawal, IEOR Dept., IIT Bombay",
+  { role: "Senior Research Intern", org: "Vajra Cybersecurity Lab, A91 Eco Hub, TCAAI, IIT Bombay", place: "Mumbai, India", date: "Dec 2024 – Jun 2025", sup: "Dr. Manjesh Kumar Hanawal, IEOR Dept., IIT Bombay",
     cert: "https://drive.google.com/file/d/1_Nww2XmRsFfWnbqStIVfqsAa1hgQHh5p/view?usp=drive_link",
-    pts: ["Contributed to a cross-platform cybersecurity platform (VAJRA EDR) for detecting malicious files and processes and executing response actions.",
-          "Converted 1000+ C++ rules to optimized SQL queries, boosting detection efficiency by 9.5% and cutting backend alert runtime from 30 min to <7 s.",
-          "Automated MITRE Caldera workflows with Python and Selenium, reducing validation time from 10 min to <3 min.",
-          "Resolved 20+ critical frontend/backend issues and mentored 6 interns on the MITRE ATT&CK framework and system automation."],
+    pts: ["Engineered backend detection logic for VAJRA EDR, a cross-platform endpoint detection and response platform for detecting malicious files and processes and executing response actions.", "Converted 1000+ C++ detection rules to optimized SQL queries, cutting backend alert runtime from 30 min to <7 s; faster data fetches let long-running malicious processes be caught sooner and more data be scanned, improving overall detection efficiency (detection rate and speed) by ~9.5%.", "Automated MITRE Caldera workflows with Python and Selenium, reducing validation time from 10 min to <3 min.", "Resolved 20+ critical frontend/backend issues and mentored 6 interns on the MITRE ATT&CK framework and system automation."],
     tags: ["C++", "SQL", "Python", "Selenium", "MITRE ATT&CK"] },
-  { role: "Summer Research Intern", org: "Centre for Excellence in Robotics, IIT Kharagpur", place: "Kharagpur, India", date: "May 2024 – July 2024", sup: "Dr. D. K. Pratihar, Mech. Dept., IIT Kharagpur",
+  { role: "Summer Research Intern", org: "Centre for Excellence in Robotics, IIT Kharagpur", place: "Kharagpur, India", date: "May 2024 – Jul 2024", sup: "Dr. D. K. Pratihar, Mech. Dept., IIT Kharagpur",
     cert: "https://drive.google.com/file/d/1t6Zxm3joSY3Ba0iBMkZCo1s-JRQ42rA7/view?usp=sharing",
-    pts: ["Upgraded an Educational Doll with touch classification (“Good”, “Bad”, “May Not Like It”) to a wireless system (98% accuracy at 5 cm range).",
-          "Enhanced an Agricultural Robot (Patent #550470) with YOLOv8 and Mask R-CNN, attaining 95% navigation accuracy.",
-          "Integrated Intel RealSense D455 and force sensors, reducing inference latency from 500 ms to 80 ms and enabling a 1.5 N auto-stop grip.",
-          "Improved fruit detection and picking precision by 8% through optimized vision and control algorithms for a 6-DOF robotic arm."],
-    tags: ["YOLOv8", "Mask R-CNN", "RealSense D455", "6-DOF arm"] }
+    pts: ["Upgraded an Educational Doll with touch classification (“Good”, “Bad”, “May Not Like It”) to a wireless system (98% accuracy at 5 cm range).", "Enhanced an Agricultural Robot (Patent #550470) with YOLOv8 and Mask R-CNN, attaining 95% navigation accuracy.", "Integrated Intel RealSense D455 and force sensors, reducing inference latency from 500 ms to 80 ms and enabling a 1.5 N auto-stop grip.", "Improved fruit detection and picking precision by 8% through optimized vision and control algorithms for a 6-DOF robotic arm."],
+    tags: ["YOLOv8", "Mask R-CNN", "RealSense D455", "6-DOF arm"] },
+  { role: "Machine Learning Intern", org: "Omnyk India Pvt. Ltd.", place: "Bangalore, India", date: "Jun 2023 – Aug 2023", sup: null,
+    cert: null,
+    pts: ["Developed healthcare ML/DL workflows using IBI data, including preprocessing, model design, implementation, evaluation, and deployment; implemented a ResNet1D architecture with custom convolutional blocks and bottlenecks.", "Led a team of three interns; contributed to arrhythmia-detection results reported at approximately 98% accuracy."],
+    tags: [] },
+  { role: "IoT Intern", org: "Acmegrade", place: "Bangalore, India", date: "May 2023 – Jul 2023", sup: null,
+    cert: null,
+    pts: ["Built & simulated IoT weather-reporting systems using Arduino and Tinkercad; used ThingSpeak for cloud storage and visualization and IFTTT for automated weather alerts."],
+    tags: [] }
 ];
 
 const PROJECTS = [
-  { name: "Parallel Computation of AXPY", place: "Nagpur", date: "Aug 2026 – Present", repo: "https://github.com/psychopomp4266/parallel-computing-cpp",
-    pts: ["Engineered a C++ parallel-computing workflow spanning serial CPU execution, OpenMP multithreading, SIMD/vectorization analysis and CUDA GPU execution, using the AXPY kernel (y = αx + y).",
-          "Benchmarked CPU and parallel implementations through repeated timing runs, statistical analysis, outlier detection and memory-bandwidth calculations to evaluate execution performance systematically.",
-          "Built and validated a Windows acceleration toolchain using MSVC x64, OpenMP, CUDA 13.3/nvcc and VS Code; compiled and executed CUDA kernels on an NVIDIA RTX 3050 Laptop GPU.",
-          "Developed reusable benchmarking infrastructure that separates performance measurement and statistical analysis from the computational kernels, and maintained the project in a version-controlled GitHub repository for reproducibility and future cross-platform extension."],
+  { name: "VGG16 on a Reconfigurable 8×8 Systolic Array", sub: "ECE 284 · Low Power VLSI for ML · team of 6", group: "Graduate · UC San Diego", place: "San Diego", date: "Sep 2026 – Dec 2026", repo: "https://github.com/psychopomp4266/systolic-array-vgg16-accelerator", linkLabel: "GitHub Repo",
+    pts: ["In a 6-member team, owned the model and FPGA work: trained a 4-bit (activation and weight) quantization-aware VGG16 in PyTorch to 92.04% CIFAR-10 accuracy, squeezing one convolution layer (features[27]) to 8 input/8 output channels and removing its batch norm so it maps onto the 8×8 array without tiling; the recovered integer partial sums matched the quantized model within 9.5×10⁻⁷.", "Applied the same squeeze recipe to a 4-bit ResNet20 (90.38% CIFAR-10), showing that the same RTL runs a second network.", "Exported activations, weights and expected outputs from the trained checkpoints to drive the RTL testbenches, enabling element-by-element checks with 0 mismatches in both weight-stationary (WS) and output-stationary (OS) dataflows.", "Mapped the accelerator core (L0 buffer, 8×8 MAC array, input/output FIFOs, accumulation and ReLU unit) onto an Intel Cyclone IV GX FPGA with Quartus Prime (100 MHz constraint, slow 100 °C corner): 134.61 MHz Fmax, 96.22 mW core dynamic power, 4,640 logic elements, 17.2 GOPS and 179 GOPS/W.", "Ran and logged 27 Quartus synthesis, place-and-route, timing and power builds, including simulated-switching (VCD) power analysis, to quantify the Fmax, power and area cost of every architectural enhancement.", "Team: co-designed the Verilog RTL: a single-bit reconfigurable WS/OS dataflow sharing the MACs, FIFOs and accumulator, and simultaneous weight loading through 5 spare bits of the 16-bit partial-sum lanes, which cut the weight load from 26 to 8 cycles per kernel position and the full WS run from 1,774 to 1,029 cycles (−42%).", "Team: parameterized the array size and bit widths from one configuration file (bit-exact at 12 shapes from 2×2 to 64×64) and added clock-enabled partial-sum registers that cut core dynamic power by 13% for 1.8% more logic.", "Team: extended the design to differential video-frame processing (Yi = Y0 + W·ΔXi) with a signed-activation MAC option and two new SRAM banks, reducing array passes from 72 to 45 and cycles by 35% with bit-exact outputs over 4 frames.", "Team: built, measured and documented six further enhancements (zero gating, swap-token weight replay, window streaming with zero-vector skipping, registered products, column enables, FPGA pin reduction), e.g. window streaming cut energy per layer from 5.8 to 1.4 µJ; kept only those whose gain outweighed their power and area cost."],
+    tags: ["Verilog", "PyTorch QAT", "Quartus", "Cyclone IV FPGA", "Systolic array"] },
+  { name: "Adder Architecture PPA Study for a 4-Tap FIR Filter", sub: "ECE 260A · VLSI Digital System Algorithms and Architectures · team of 2", group: "Graduate · UC San Diego", place: "San Diego", date: "Sep 2026 – Dec 2026", repo: "https://github.com/psychopomp4266/fir-adder-architecture-ppa", linkLabel: "GitHub Repo",
+    pts: ["In a 2-member team, designed SystemVerilog RTL for four of seven multi-operand adder architectures (cascaded ripple-carry, behavioral, 4:2 compressor + Kogge-Stone, carry-save + Brent-Kung) for a 16-bit, 4-tap averaging FIR filter targeting 0.5 ns (2 GHz).", "Synthesized all seven designs with Synopsys Design Compiler (compile_ultra) in TSMC 65 nm at the worst-case corner and compared worst/total negative slack, logic levels, power and area.", "Proposed the 4:2 compressor + Kogge-Stone design: 22.1% less total area and 4.3% less total power than the ripple-carry reference, and the only design to improve worst negative slack.", "Showed with a controlled compile experiment that compile_ultra re-optimizes ripple-carry and Brent-Kung final adders into identical gates (plain compile: 32 vs 13 logic levels), explaining two designs with identical results.", "Cross-checked the designs on an Intel Cyclone V FPGA with Quartus Prime: the proposed design reached 4.3× the reference Fmax (48.9 to 208.2 MHz) with 47.4% fewer ALMs and 46.3% less core dynamic power, and showed that architecture rankings depend on the target technology.", "Team: all designs passed a self-checking testbench with corner cases and 223/223 vectors; the prefix-adder designs also passed 100,000 random vectors."],
+    tags: ["SystemVerilog", "Synopsys Design Compiler", "TSMC 65 nm", "Quartus", "ModelSim"] },
+  { name: "Attention Kernel Showdown", sub: "ECE 226 · Optimization and Acceleration of Deep Learning · team of 3", group: "Graduate · UC San Diego", place: "San Diego", date: "Sep 2026 – Dec 2026", repo: "https://github.com/psychopomp4266/attention-kernel-showdown", linkLabel: "GitHub Repo",
+    pts: ["In a 3-member team, compared scaled dot-product attention implemented three ways (naive PyTorch, torch.compile/Inductor and a FlashAttention-style Triton kernel) on an NVIDIA A100 in fp16 at sequence lengths 512 to 4096, using CUDA-event timing with L2 cache flushing.", "Implemented the naive eager-mode PyTorch baseline against which every speedup and memory saving was measured.", "Performed the roofline analysis: derived arithmetic intensity for fused (N/2 FLOP/byte) and naive (≈21 FLOP/byte) attention against the A100 ridge point (~153 FLOP/byte), showing that fusion moves attention from memory-bound to compute-bound; the fused kernel reached 180 TFLOP/s, about 58% of fp16 peak.", "Team results: fused implementations ran 7.6–7.8× faster than naive PyTorch at N = 4096 with about 129× less extra GPU memory; the Triton kernel was 1.71× faster than torch.compile at N = 512, and inspection showed Inductor substituted PyTorch’s fused attention kernel rather than generating new code.", "Co-wrote the literature survey of deep-learning compilers, kernel languages and auto-tuners (torch.compile, XLA, Triton, CUDA/CUTLASS, TVM/Ansor) and its taxonomy, prepared the result tables and co-authored the paper."],
+    tags: ["PyTorch", "Triton", "torch.compile", "NVIDIA A100", "Roofline"] },
+  { name: "Parallel Computation of AXPY", sub: "", group: "Personal", place: "Nagpur", date: "Aug 2026 – Sep 2026", repo: "https://github.com/psychopomp4266/parallel-computing-cpp", linkLabel: "GitHub Repo",
+    pts: ["Built a C++ benchmark of the AXPY kernel (y = αx + y) on 10-million-element vectors, with serial and OpenMP multithreaded implementations.", "Measured performance with warm-up and repeated timed runs, reporting minimum, mean and median times, outliers and effective memory bandwidth.", "Set up and validated a Windows acceleration toolchain (MSVC x64, OpenMP, CUDA 13.3/nvcc, VS Code), compiling and running first CUDA kernels on an NVIDIA RTX 3050 Laptop GPU.", "Separated reusable timing, statistics and outlier-analysis utilities from the kernels, keeping the project version-controlled on GitHub for the planned SIMD and CUDA phases."],
     tags: ["C++", "OpenMP", "SIMD", "CUDA", "MSVC"] },
-  { name: "Automated Maintenance Script", place: "Nagpur", date: "June 2026 – Aug 2026", repo: null,
-    pts: ["Engineered a privileged, logon-triggered Windows maintenance automation system using PowerShell, Task Scheduler and AutoHotkey, orchestrating system updates, application updates, security scans, drive optimization and temporary-file cleanup through a configurable interactive workflow.",
-          "Designed a state-driven maintenance pipeline with persistent execution logs and 24-hour scheduling logic, dynamically determining maintenance status and presenting user-controlled task selection, execution, restart/shutdown or deferral workflows.",
-          "Built resilient automation around unpredictable and GUI-dependent operations, implementing polling, configurable timeouts, retries, cancellation handling, graceful/forced termination and failure-state tracking across individual maintenance modules.",
-          "Developed a reusable interactive orchestration layer supporting dynamic task selection, Select All, countdown controls, keyboard interruption, elevated execution, visible/hidden process modes and multiple post-execution system states.",
-          "Performed 1,000+ iterative test/debug cycles over ~4 weeks, exercising edge cases, interruption paths, timing variations and failure scenarios to stabilize the automation and preserve execution state across subsequent logon sessions."],
-    tags: ["PowerShell", "Task Scheduler", "AutoHotkey", "Windows"] }
+  { name: "Automated Maintenance Script", sub: "", group: "Personal", place: "San Diego", date: "Dec 2026", repo: "https://github.com/psychopomp4266/automated-maintenance", linkLabel: "GitHub Repo",
+    pts: ["Engineered a logon-triggered Windows maintenance system in PowerShell, Task Scheduler and AutoHotkey that runs Windows and Microsoft Store updates, drive optimization, a Quick Heal performance boost and temporary-file cleanup from an interactive window with task selection, visible or background execution, keyboard cancellation and optional restart/shutdown, due 24 h after the last successful run.", "Structured the 4,515-line program into a platform-neutral core and Windows-specific layers, running each task as a supervised child process with polling, timeouts, retries, graceful-then-forced cancellation, failure tracking, crash recovery and atomic state writes, on PowerShell 7 with an automatic 5.1 fallback.", "Wrote an automated suite of 105 tests with mock workers, mock defrag, mock winget and a mock Windows Update engine, so no test changes the system; found and fixed 20 documented bugs, e.g. a named mutex eliminated log loss under concurrent writers (22 of 600 lines lost before, 0 after)."],
+    tags: ["PowerShell", "Task Scheduler", "AutoHotkey", "Windows"] },
+  { name: "Analog PID Controller for DC-Motor Speed Regulation", sub: "Analog Electronics", group: "Undergraduate · NIT Trichy", place: "Trichy", date: "Dec 2023", repo: "https://github.com/psychopomp4266/Analog-PID-Controller", linkLabel: "GitHub Repo",
+    pts: ["Designed and built, in a team of 3, an analog PID controller from IC 741 op-amps (proportional, integral and derivative stages, error subtractor and inverting summer) driving a plant of gain 0.5, with a Schmitt-trigger square-wave reference and an on-board ±15 V supply from IC 7815/7915 regulators.", "Simulated the loop in MATLAB/Simulink, drew the schematic in KiCad, and validated the hardware on a DSO by measuring overshoot, rise, peak and settling times and cross-checking them against simulation and theory."],
+    tags: ["Analog Electronics"] },
+  { name: "Hadoop MapReduce for Climate Data Analytics", sub: "Java", group: "Undergraduate · NIT Trichy", place: "Trichy", date: "Nov 2023 – Dec 2023", repo: "https://github.com/psychopomp4266/Big-Data-Analytics", linkLabel: "GitHub Repo",
+    pts: ["Implemented a Hadoop MapReduce workflow using HDFS and YARN for climate-data analysis; optimized temperature aggregation with a combiner and reducer and visualized global daily averages."],
+    tags: ["Java"] },
+  { name: "SCR and Three-Phase Converter Control", sub: "Power Electronics", group: "Undergraduate · NIT Trichy", place: "Trichy", date: "Sep 2023 – Nov 2023", repo: "https://github.com/psychopomp4266/SCR-Triggering", linkLabel: "GitHub Repo",
+    pts: ["Implemented an SCR (thyristor) gate-triggering model on a Raspberry Pi Pico in MicroPython, with optocoupler isolation, an IR-sensor input, a 16×2 LCD and a potentiometer-set firing angle.", "In a team of 3, controlled a three-phase fully controlled bridge converter of six SCRs from an Arduino Uno, generating firing-angle-timed gate pulses and validating output-voltage waveforms at 30° and 90° against theory and a Simulink model."],
+    tags: ["Power Electronics"] },
+  { name: "Frequent Pattern Mining", sub: "Python", group: "Undergraduate · NIT Trichy", place: "Trichy", date: "Aug 2023 – Oct 2023", repo: "https://sway.office.com/0FcYtGIAyfPwaKs8?ref=Link", linkLabel: "WebPage Report",
+    pts: ["Implemented an Apriori-based frequent-pattern mining workflow and reduced reported runtime from 5–6 hours to 25 seconds through algorithmic and data-structure optimizations."],
+    tags: ["Python"] },
+  { name: "Electronics Lab Projects", sub: "Digital, Analog and Electrical Design", group: "Undergraduate · NIT Trichy", place: "Trichy", date: "Nov 2022 – May 2023", repo: null, linkLabel: null,
+    pts: ["Designed a MOD-10 down counter with an IC555 timer and an IC741 astable-multivibrator clock, adding an RF modulator to trigger LED bulbs wirelessly on an isolated circuit.", "Built a regulated 15 V DC supply from a 230 V, 50 Hz AC source using a transformer, bridge rectifier, IC7815 and filter capacitors.", "Designed, debugged and programmed a 2:1 multiplexer in Intel Quartus and implemented it on a MAX 10 FPGA.", "Studied FFT spectral analysis of a 1 Hz sinusoid sampled at 32 Hz, comparing 64- and 72-sample records to show how record length and periodicity affect spectral accuracy and resolution.", "Designed a high-frequency transformer core and windings in FEMM to a given specification."],
+    tags: ["Digital, Analog and Electrical Design"] },
+  { name: "Product Review Sentiment Analysis", sub: "Deep Learning", group: "Undergraduate · NIT Trichy", place: "Trichy", date: "Mar 2023 – Apr 2023", repo: "https://drive.google.com/drive/folders/1HXqBW3SekDEv36oqXBcvZAXxmZWbaIM4?usp=sharing", linkLabel: "Drive Link",
+    pts: ["Developed LSTM-based sentiment models and evaluated bidirectional layers, ensemble methods, dropout, and GloVe embeddings; reported accuracy improvement from approximately 75% to 85%."],
+    tags: ["Deep Learning"] },
+  { name: "Analysis and Insights on Forbes Global 2000", sub: "Python", group: "Undergraduate · NIT Trichy", place: "Trichy", date: "Jul 2022", repo: "https://github.com/psychopomp4266/Forbes-Global-2000-Year-2022-", linkLabel: "GitHub Repo",
+    pts: ["Developed and deployed an interactive Streamlit exploratory-data-analysis app for the Forbes Global 2000 (2022) dataset, with dynamic visualizations of sales, profits and assets using pandas, matplotlib, seaborn and plotly."],
+    tags: ["Python"] }
 ];
 
 const LEADERSHIP = [
-  { role: "DAQ & E-Powertrain Head / DAQ Engineer", org: "PSI Racing Club", place: "Trichy", date: "July 2023 – July 2025", steps: null,
-    pts: ["Led DAQ and e-powertrain development for SAEINDIA mBAJA/eBAJA vehicles, progressing from DAQ Engineer to DAQ & E-Powertrain Head and owning sensor integration, telemetry and vehicle-level electrical systems.",
-          "Architected the embedded sensing and telemetry pipeline, integrating sensors with Arduino/MicroPython controllers, processing noisy real-world signals and transmitting live vehicle data to the pit crew over Zigbee for real-time monitoring and performance analysis.",
-          "Designed and integrated HV/GLV systems for the eBAJA platform, contributing to selection and integration of the motor, controller, accumulator and BMS, while developing instrumentation for battery and electrical-system monitoring.",
-          "Developed ML-based battery state-of-charge, thermal and performance prediction models and integrated insights into the telemetry workflow. Contributed to AIR 2 nationally in mBAJA Phase 1, AIR 5 in Phase 2, AIR 19 in Phase 3, and AIR 2 among eBAJA New Teams."] },
-  { role: "Vice Chairperson / Treasurer / Manager", org: "Electrical and Electronics Engineer’s Association", place: "Trichy", date: "Sept 2023 – July 2025", steps: null,
-    pts: ["Progressed through OC, Events (Manager) → Treasurer → Vice Chairperson, coordinating cross-functional teams and overseeing technical, cultural and departmental initiatives.",
-          "Managed a ₹2.78L organizational budget, handling allocations, procurement, sponsorships and expenditure tracking while reducing budget variance by 7.3%.",
-          "Led new-event development and execution across planning, logistics, volunteers and stakeholder coordination, contributing to a 15% increase in participation."] },
-  { role: "Vice President & Overall Coordinator / Manager (Events)", org: "Maximus, The Math Society of NITT", place: "Trichy", date: "Sept 2023 – July 2025", steps: null,
-    pts: ["Progressed from Events Manager to Vice President & Overall Coordinator, overseeing society operations, flagship events and strategic initiatives.",
-          "Directed and mentored 20+ coordinators across planning, logistics, marketing, partnerships and execution for 6+ flagship events.",
-          "Introduced interactive and interdisciplinary event formats while managing external collaborations and event operations, contributing to 2.5% higher participation and 5% improved event satisfaction."] },
-  { role: "Treasurer / Events Manager", org: "Omega Science & Spirituality Club", place: "Trichy", date: "Sept 2023 – July 2025", steps: null,
-    pts: ["Progressed from Organizing Committee/Events to Treasurer, coordinating seminars, workshops and meditation initiatives serving 1,800+ participants.",
-          "Managed a ₹27K budget across event planning, procurement and sponsorship coordination. Outreach initiatives contributed to 40% higher participation and a reported 5× increase in engagement."] }
+  { role: "DAQ & E-Powertrain Head / DAQ Engineer", org: "PSI Racing Club", place: "Trichy", date: "Jul 2023 – Jul 2025", steps: null,
+    pts: ["Led DAQ and e-powertrain development for SAEINDIA mBAJA/eBAJA vehicles, progressing from DAQ Engineer to DAQ & E-Powertrain Head and owning sensor integration, telemetry, and vehicle-level electrical systems.", "Architected the embedded sensing and telemetry pipeline: ESP32/Arduino controllers reading speed/RPM, a Hall-effect fuel-level sensor (3 magnets, sensing through up to 4 cm of tank wall and fuel), an MPU6050 accelerometer and GPS, driving a 3.5-inch TFT dashboard over UART and sending live data to the pit crew over Zigbee, with LoRa links for acceleration testing.", "Built a waterproof wood-and-acrylic DAQ enclosure and a programmable CVT cooling fan, and resolved competition-day failures in the brake-light pressure switch, kill switches and fan wiring.", "Designed and integrated HV/GLV systems for the eBAJA platform, contributing to selection and integration of the motor, controller, accumulator, and BMS, while developing instrumentation for battery and electrical-system monitoring.", "Led the 6-member DAQ team in the move to eBAJA: documented the test procedures (acceleration, sensors, GPS, DAQ box, wire routing), designed the GLV circuit from a MATLAB model, selected an Infineon TRAVEO II microcontroller to replace the Arduino, and ran procurement with three quotations per component.", "Developed ML-based battery state-of-charge, thermal, and performance prediction models and integrated insights into the telemetry workflow; contributed to AIR 2 nationally in mBAJA Phase 1, AIR 5 in Phase 2, AIR 19 in Phase 3, and AIR 2 among eBAJA New Teams."] },
+  { role: "Vice Chairperson", org: "Electrical and Electronics Engineers’ Association", place: "Trichy", date: "Sep 2023 – Jul 2025", steps: null,
+    pts: ["Rose through OC, Events (Manager) → Treasurer → Vice Chairperson, coordinating cross-functional teams and overseeing technical, cultural, and departmental initiatives.", "Managed a ₹2.78L organizational budget, handling allocations, procurement, sponsorships, and expenditure tracking while reducing budget variance by 7.3%.", "Led new-event development and execution across planning, logistics, volunteers, and stakeholder coordination, contributing to a 15% increase in participation."] },
+  { role: "Vice President & Overall Coordinator", org: "Maximus, The Math Society of NITT", place: "Trichy", date: "Sep 2023 – Jul 2025", steps: null,
+    pts: ["Promoted from Events Manager to Vice President & Overall Coordinator, overseeing society operations, flagship events, and strategic initiatives.", "Directed and mentored 20+ coordinators across planning, logistics, marketing, partnerships, and execution for 6+ flagship events.", "Introduced interactive and interdisciplinary event formats while managing external collaborations and event operations, contributing to 2.5% higher participation and 5% improved event satisfaction."] },
+  { role: "Treasurer / Events Manager", org: "Omega Science & Spirituality Club", place: "Trichy", date: "Sep 2023 – Jul 2025", steps: null,
+    pts: ["Advanced from Organizing Committee/Events to Treasurer, coordinating seminars, workshops, and meditation initiatives serving 1,800+ participants.", "Managed a ₹27K budget across event planning, procurement, and sponsorship coordination; outreach initiatives contributed to 40% higher participation and a reported 5× increase in engagement."] },
+  { role: "Treasurer / Event Manager / Deputy Manager", org: "Currents, NIT Trichy", place: "Trichy", date: "Sep 2023 – Sep 2024", steps: null,
+    pts: ["Served as Deputy Manager (Organizing Committee) and Event Manager before becoming Treasurer, managing finances, budgeting and sponsorship acquisition for the department’s electronics association events.", "Led event design and execution for the electronics community, including “Gate-a-Thon” and “ElectroMemer”, covering ideation, logistics and audience engagement.", "Organized legacy events such as “Dhruva” and “Colloquium”, ideated and ran the new “BigGenius” event, and helped revamp and relaunch the department newsletter “Tronicals”.", "As Deputy Manager, Organizing Committee, ran “LiGHT UP”, a social-responsibility initiative that visited three government schools to give career guidance to 400+ students."] },
+  { role: "Overall Coordinator / Volunteer", org: "Ganesh Utsav, NIT Trichy", place: "Trichy", date: "Dec 2021 – Jul 2025", steps: null,
+    pts: ["Served as Overall Coordinator of Ganesh Utsav for the 2024–25 edition, leading the organizing team across event planning, budgeting and institute permissions for the multi-day campus festival.", "Volunteered in organizing Ganesh Utsav, Saraswati Puja and Holi celebrations at NIT Trichy from 2021 onward."] },
+  { role: "Campus Ambassador", org: "IIT Kanpur ACA Summer School (Adhyayan ’23)", place: "Remote", date: "May 2023 – Jul 2023", steps: null,
+    pts: ["Promoted IIT Kanpur’s Adhyayan ’23 summer school at NIT Trichy, enrolling students in its Deep Learning for Computer Vision and Natural Language Processing courses; awarded a complimentary course for the outreach."] }
 ];
 
 const SKILLS = [
-  ["Languages", ["C/C++", "Python", "Verilog/VHDL", "SQL", "MATLAB", "Java", "MicroPython", "TypeScript"]],
-  ["Hardware & Systems", ["COMSOL Multiphysics", "ANSYS", "CREO", "LTSpice", "OpenMP", "Git", "Linux/Windows Toolchains"]],
-  ["Numerical & ML Frameworks", ["TensorFlow", "Keras", "OpenCV", "PySparse", "PARDISO", "GMRES/CG/BiCGStab Solvers", "NumPy", "SciPy"]],
+  ["Languages", ["C/C++", "Python", "Verilog/SystemVerilog", "VHDL", "SQL", "MATLAB", "Java", "MicroPython", "TypeScript"]],
+  ["Hardware & Systems", ["COMSOL Multiphysics", "ANSYS", "CREO", "LTSpice", "Synopsys Design Compiler", "Intel Quartus Prime", "ModelSim", "Icarus Verilog", "FPGA (Cyclone IV/V)", "CUDA", "OpenMP", "Git", "Linux/Windows Toolchains"]],
+  ["Numerical & ML Frameworks", ["PyTorch", "Triton", "torch.compile", "TensorFlow", "Keras", "OpenCV", "PySparse", "PARDISO", "GMRES/CG/BiCGStab Solvers", "NumPy", "SciPy"]],
   ["Data & Web", ["Hadoop", "Streamlit", "Tableau", "MongoDB", "Postman", "HTML/CSS"]],
   ["Soft Skills", ["Project Management", "Technical Documentation", "Research Communication", "Problem-Solving", "Teamwork", "Leadership"], true]
 ];
 
 const CERTS = [
   { name: "Amazon ML Summer School 2024", by: "Amazon", links: [["Certificate", "https://drive.google.com/file/d/1dBiYzHPCXSSsOkFnIdVl5p7VZF6eMHSC/view?usp=sharing"]] },
-  { name: "Machine Learning Specialization", by: "Stanford Online · Coursera · 2023", links: [["Certificate", "https://coursera.org/share/08bbb415f7415c5ff4f7416e1d91df3c"]] },
-  { name: "Python for Everybody", by: "University of Michigan · Coursera · 2023", links: [["Certificate", "https://coursera.org/share/0c71fe2d077411584f6f10bf270b90fe"]] },
+  { name: "Machine Learning Specialization", by: "Stanford Online · Coursera · 2024", links: [["Certificate", "https://coursera.org/share/08bbb415f7415c5ff4f7416e1d91df3c"]] },
+  { name: "Python for Everybody", by: "University of Michigan · Coursera · 2022", links: [["Certificate", "https://coursera.org/share/0c71fe2d077411584f6f10bf270b90fe"]] },
   { name: "Data Analytics with Python", by: "NPTEL", links: [["Certificate", "https://drive.google.com/file/d/1bk-lvNpYn5kQIP2Qns0tZp3GOe24WFGx/view?usp=sharing"]] },
   { name: "Adhyayan’s ACA Summer School 2023", by: "IIT Kanpur · Deep Learning for Computer Vision and Natural Language Processing", links: [["Computer Vision", "https://drive.google.com/file/d/1WD2eX43RpfL5lLH1t9R5eaI9cvU0b96Z/view?usp=sharing"], ["NLP", "https://drive.google.com/file/d/14kopdUEhb3RxeBzgVlJYt6L5miORXYd2/view?usp=sharing"]] },
   { name: "Introduction to Embedded Machine Learning", by: "Edge Impulse · Coursera · 2026", links: [["Certificate", null]] }
@@ -479,21 +500,26 @@ function entry(o) {
 }
 const toolbar = () => `<div class="toolbar" role="group" aria-label="Expand or collapse all entries"><button class="btn small" type="button" data-all="open">Expand all</button><button class="btn small" type="button" data-all="close">Collapse all</button></div>`;
 
-V.experience = () => head("Work experience", "Research and industry-style internships in cybersecurity, computational electromagnetics and robotics.") + toolbar() +
+V.experience = () => head("Work experience", "Research and industry internships in computational electromagnetics, cybersecurity, robotics, healthcare ML and IoT.") + toolbar() +
   `<div class="entries">${EXPERIENCE.map(e => entry({
     date: e.date, place: e.place, title: e.role, sub: e.org,
-    meta: `<span class="label">Under ${esc(e.sup)}</span>${L("Certificate", e.cert)}`,
+    meta: (e.sup ? `<span class="label">Under ${esc(e.sup)}</span>` : "") + (e.cert ? L("Certificate", e.cert) : ""),
     details: pts(e.pts) + tags(e.tags)
   })).join("")}</div>`;
 
-V.projects = () => head("Projects", "Personal builds in parallel computing and system automation.") + toolbar() +
-  `<div class="entries">${PROJECTS.map(e => entry({
-    date: e.date, place: e.place, title: e.name, sub: "",
-    meta: L("GitHub repo", e.repo),
-    details: pts(e.pts) + tags(e.tags)
-  })).join("")}</div>`;
+const PROJECT_GROUPS = ["Graduate · UC San Diego", "Personal", "Undergraduate · NIT Trichy"];
+V.projects = () => head("Projects", "Graduate course projects, personal builds, and undergraduate projects, newest first within each group.") + toolbar() +
+  PROJECT_GROUPS.map(g => {
+    const list = PROJECTS.filter(e => e.group === g);
+    if (!list.length) return "";
+    return `<h3 class="group-title">${esc(g)}</h3><div class="entries">${list.map(e => entry({
+      date: e.date, place: e.place, title: e.name, sub: e.sub || "",
+      meta: e.repo ? L(e.linkLabel || "GitHub repo", e.repo) : "",
+      details: pts(e.pts) + tags(e.tags)
+    })).join("")}</div>`;
+  }).join("");
 
-V.leadership = () => head("Leadership", "Technical and organizational leadership across racing, engineering and academic societies.") + toolbar() +
+V.leadership = () => head("Leadership", "Technical, organizational and cultural leadership across racing, engineering, academic and student societies.") + toolbar() +
   `<div class="entries">${LEADERSHIP.map(e => entry({
     date: e.date, place: e.place, title: e.org, sub: e.role,
     meta: "",
